@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090914">
+  <title>BMN SPORTS ODDS — Free Arcade</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" aria-label="Menu" id="menuBtn">☰</button>
+  <div class="brand"><span class="crown">♛</span><div><b>BMN</b><strong>SPORTS ODDS</strong><small>FREE ARCADE • PLAY FOR FUN</small></div></div>
+  <button class="icon-btn" id="bellBtn" aria-label="Notifications">♧</button>
+  <button class="avatar" id="profileBtn">B</button>
+</header>
+
+<main>
+  <section class="profile-card">
+    <div class="avatar-big">B</div>
+    <div class="profile-info">
+      <span class="vip">✦ VIP MEMBER</span>
+      <h1>BMN Player</h1>
+      <p>Demo profile • Free play</p>
+      <button class="outline-btn" id="editBtn">Edit nickname</button>
+    </div>
+    <div class="points"><small>YOUR POINTS</small><b id="points">1,250</b><small>Practice points only</small></div>
+  </section>
+
+  <section class="wallet-card">
+    <div><small>MY DEMO WALLET</small><h2><span id="walletBalance">1,250</span> <em>COINS</em></h2><p>শুধু ফ্রি গেমের কাল্পনিক কয়েন</p></div>
+    <span class="wallet-icon">◈</span>
+  </section>
+
+  <section class="quick-grid">
+    <button class="quick" data-panel="rewards"><span>🎁</span><b>My Rewards</b><small>Daily challenge</small></button>
+    <button class="quick" data-panel="history"><span>🕹️</span><b>Game History</b><small>Your scores</small></button>
+    <button class="quick" data-panel="profile"><span>👤</span><b>My Profile</b><small>Player details</small></button>
+  </section>
+
+  <section class="section-head"><div><span class="flame">✦</span><h2>Game Categories</h2></div><span class="muted">FREE TO PLAY</span></section>
+  <section class="category-grid">
+    <button class="category" data-filter="Arcade"><span>🕹️</span>Arcade</button>
+    <button class="category" data-filter="Puzzle"><span>🧩</span>Puzzle</button>
+    <button class="category" data-filter="Sports"><span>⚽</span>Sports</button>
+    <button class="category" data-filter="Racing"><span>🏎️</span>Racing</button>
+    <button class="category" data-filter="Fishing"><span>🐠</span>Fishing</button>
+    <button class="category" data-filter="Memory"><span>🃏</span>Memory</button>
+  </section>
+
+  <section class="section-head games-head"><div><span class="flame">🔥</span><h2>Hot Games</h2></div><button class="text-btn" id="showAll">View all →</button></section>
+  <section class="games-grid" id="gamesGrid">
+    <article class="game-card" data-category="Arcade">
+      <div class="game-art art-arcade">🎯<small>QUICK TAP</small></div>
+      <h3>Target Rush</h3><p>Test your reaction speed</p><button class="play-btn" data-game="target">PLAY NOW</button>
+    </article>
+    <article class="game-card" data-category="Puzzle">
+      <div class="game-art art-puzzle">🧩<small>NUMBER PUZZLE</small></div>
+      <h3>Number Match</h3><p>Find matching pairs</p><button class="play-btn" data-game="memory">PLAY NOW</button>
+    </article>
+    <article class="game-card" data-category="Fishing">
+      <div class="game-art art-fish">🐠<small>OCEAN QUEST</small></div>
+      <h3>Fish Catch</h3><p>Tap fish to earn points</p><button class="play-btn" data-game="fish">PLAY NOW</button>
+    </article>
+    <article class="game-card" data-category="Sports">
+      <div class="game-art art-sports">⚽<small>SKILL CHALLENGE</small></div>
+      <h3>Goal Challenge</h3><p>Practice your timing</p><button class="play-btn" data-game="target">PLAY NOW</button>
+    </article>
+    <article class="game-card" data-category="Racing">
+      <div class="game-art art-racing">🏎️<small>RACE TRACK</small></div>
+      <h3>Lane Dash</h3><p>Quick reaction challenge</p><button class="play-btn" data-game="target">PLAY NOW</button>
+    </article>
+    <article class="game-card" data-category="Memory">
+      <div class="game-art art-memory">🃏<small>MEMORY FLIP</small></div>
+      <h3>Memory Flip</h3><p>Remember the symbols</p><button class="play-btn" data-game="memory">PLAY NOW</button>
+    </article>
+  </section>
+
+  <section class="notice"><b>ⓘ Free-play demo</b><p>Points are fictional and have no cash value. No deposits, withdrawals, wagers or cash prizes.</p></section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="active" data-tab="home"><span>⌂</span>Home</button>
+  <button data-tab="games"><span>🎮</span>Games</button>
+  <button data-tab="rewards"><span>🎁</span>Rewards</button>
+  <button data-tab="profile"><span>👤</span>Profile</button>
+</nav>
+
+<div class="modal hidden" id="gameModal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="close" id="closeModal">✕</button>
+    <div id="gameContent"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

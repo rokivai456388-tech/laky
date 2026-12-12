@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090914"><title>BMN Admin Control</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header><div class="brand">♛ BMN <span>ADMIN CONTROL</span></div><a href="index.html">← Website</a></header>
+<main>
+<section class="login card" id="loginView">
+  <div class="crown">♛</div><h1>Admin Login</h1><p>শুধু সাইট পরিচালনার জন্য</p>
+  <label>Username<input id="username" autocomplete="username" placeholder="Username"></label>
+  <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Password"></label>
+  <button class="primary" id="loginBtn">LOGIN TO ADMIN</button><p class="error" id="loginError"></p>
+  <small>ডেমো লগইন: username <b>admin</b> · password <b>admin88</b></small>
+</section>
+
+<section id="dashboard" class="hidden">
+  <div class="welcome"><div><small>BMN SPORTS ODDS</small><h1>Admin Dashboard</h1><p>ওয়েবসাইটের ডেমো কনটেন্ট ও সেটিংস নিয়ন্ত্রণ</p></div><button id="logoutBtn" class="danger">Logout</button></div>
+  <div class="stats">
+    <div class="stat card"><small>গেম ক্যাটালগ</small><b id="gameCount">0</b></div>
+    <div class="stat card"><small>ডেমো পয়েন্ট</small><b id="pointCount">1,250</b></div>
+    <div class="stat card"><small>সাইটের অবস্থা</small><b id="siteState">চালু</b></div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="overview">Overview</button>
+    <button class="tab" data-tab="games">Games</button>
+    <button class="tab" data-tab="members">Profile & Coins</button>
+    <button class="tab" data-tab="settings">Site Settings</button>
+  </nav>
+  <section class="panel card" id="overview">
+    <h2>Quick Controls</h2>
+    <div class="control-grid">
+      <button class="control" data-jump="games">🎮 গেম পরিচালনা</button>
+      <button class="control" data-jump="members">👤 প্রোফাইল ও পয়েন্ট</button>
+      <button class="control" data-jump="settings">⚙️ সাইট সেটিংস</button>
+      <a class="control" href="index.html">🌐 ওয়েবসাইট দেখুন</a>
+    </div>
+    <div class="warning"><b>নিরাপত্তা নোট:</b> এই প্যানেলটি ব্রাউজারভিত্তিক ডেমো। আসল হোস্টিংয়ে এই পাসওয়ার্ড গোপন বা নিরাপদ নয়; production ব্যবহারের আগে server-side login, database এবং role permissions লাগবে।</div>
+  </section>
+  <section class="panel card hidden" id="games">
+    <h2>Game Catalog</h2><p class="muted">গেমের নাম, ক্যাটাগরি ও হোমপেজে দেখানো নিয়ন্ত্রণ করো। এখানে নতুন গেম যোগ করলে তা ক্যাটালগে যুক্ত হবে; playable গেম বানাতে আলাদা game code লাগবে।</p>
+    <form id="gameForm" class="form-row">
+      <input id="gameName" required placeholder="গেমের নাম">
+      <select id="gameCategory"><option>Arcade</option><option>Puzzle</option><option>Sports</option><option>Racing</option><option>Fishing</option><option>Memory</option></select>
+      <button class="primary">Add Game</button>
+    </form>
+    <div id="gameList" class="list"></div>
+  </section>
+  <section class="panel card hidden" id="members">
+    <h2>Player Profile & Demo Coins</h2>
+    <label>Player nickname<input id="nickname" placeholder="BMN Player"></label>
+    <label>Practice points (কাল্পনিক)<input id="pointsInput" type="number" min="0" max="999999999"></label>
+    <button class="primary" id="saveMember">Save Profile & Coins</button>
+    <hr>
+    <h3>Grant / Remove Demo Coins</h3>
+    <label>Coin amount<input id="coinAmount" type="number" min="1" max="1000000" placeholder="যেমন 500"></label>
+    <div class="form-row"><button class="primary" type="button" id="grantCoins">Give Coins</button><button class="danger" type="button" id="removeCoins">Remove Coins</button></div>
+    <p class="muted">এগুলো কাল্পনিক গেম কয়েন; কোনো নগদ মূল্য বা টাকা তোলার সুবিধা নেই।</p>
+    <p class="muted">এই পয়েন্ট শুধু গেমের স্কোর; নগদ মূল্য, cash-out বা পুরস্কার হিসেবে ব্যবহারযোগ্য নয়।</p>
+  </section>
+  <section class="panel card hidden" id="settings">
+    <h2>Website Settings</h2>
+    <label>Support Contact Number (শুধু যোগাযোগের জন্য)<input id="supportNumber" type="tel" placeholder="যোগাযোগের নম্বর"></label>
+    <label>Announcement / Notice<textarea id="announcement" rows="3" placeholder="হোমপেজে দেখানোর বার্তা"></textarea></label>
+    <label class="switch"><input type="checkbox" id="maintenance"> Maintenance mode (ডেমো)</label>
+    <button class="primary" id="saveSettings">Save Settings</button>
+    <button class="danger" id="resetAll">Reset demo settings</button>
+    <p class="muted">Maintenance toggle ও announcement এই ডেমো হোমপেজে দেখানো হবে।</p>
+  </section>
+</section>
+</main>
+<script src="admin.js"></script>
+</body></html>
